@@ -80,7 +80,7 @@ class Dictionary private constructor(private val db: SQLiteDatabase) {
             if (pos == null) db.rawQuery("SELECT id, lemma FROM entry WHERE key = ? ORDER BY id", arrayOf(key))
             else db.rawQuery("SELECT id, lemma FROM entry WHERE key = ? AND pos = ? ORDER BY id", arrayOf(key, pos))
         ).use { c -> buildList { while (c.moveToNext()) add(c.getLong(0) to c.getString(1)) } }
-            .sortedBy { it.second != typed to it.second.lowercase() != typed }
+            .sortedBy { if (it.second == typed) 0 else 1 }
             .map { it.first }
 
     /** The words [key] is an irregular form of, each with the entry that lists it. */
