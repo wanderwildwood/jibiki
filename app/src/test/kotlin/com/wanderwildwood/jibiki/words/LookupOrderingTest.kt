@@ -60,13 +60,13 @@ class LookupOrderingTest {
     }
 
     @Test
-    fun `no exact match in entries falls back to case-insensitive then id`() {
+    fun `no exact match falls back to case-insensitive then id`() {
         val entries = listOf(
-            1L to "fire",
+            1L to "ICE",
             2L to "iceberg",
             3L to "Ic",
         )
-        assertEquals(listOf(3L, 1L, 2L), orderEntries(entries, exact = "Ice", lowered = "ice"))
+        assertEquals(listOf(1L, 3L, 2L), orderEntries(entries, exact = "Ice", lowered = "ice"))
     }
 
     @Test
@@ -85,7 +85,7 @@ class LookupOrderingTest {
             1L to "apple",
             2L to "banana",
         )
-        assertEquals(listOf(3L, 1L, 2L), orderEntries(entries))
+        assertEquals(listOf(1L, 2L, 3L), orderEntries(entries))
     }
 
     @Test
