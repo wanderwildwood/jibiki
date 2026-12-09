@@ -50,12 +50,13 @@ class Dictionary private constructor(private val db: SQLiteDatabase) {
         }
         // Accents are folded to find a word, but the entry spelled as typed leads ("Señor"
         // before "Senor") and gives the page its heading.
-        val typed = Forms.tidy(selection).lowercase()
+        val tidySelection = Forms.tidy(selection)
+        val lowered = tidySelection.lowercase()
         for (spelling in Forms.spellings(Forms.clean(selection))) {
-            add(spelling, entryIds(spelling, typed = typed))
+            add(spelling, entryIds(spelling, exact = tidySelection, lowered = lowered))
             // The entry that owns the form first: "ran" is "run" the verb before "run" the noun.
-            for ((base, owner) in irregular(spelling)) add(base, listOf(owner) + entryIds(base))
-            for (base in Forms.bases(spelling)) add(base.word, entryIds(base.word, base.pos))
+            for ((base, owner) in irregular(spelling)) add(base, listOf(owner) + entryIds(base, exact = tidySelection, lowered = lowered))
+            for (base in Forms.bases(spelling)) add(base.word, entryIds(base.word, base.pos, exact = tidySelection, lowered = lowered))
             // "etc." is a word; only when the selection as given is not does "end." become "end".
             if (found.isNotEmpty()) break
         }
@@ -75,12 +76,22 @@ class Dictionary private constructor(private val db: SQLiteDatabase) {
         ).use { c -> buildList { while (c.moveToNext()) add(c.getString(0)) } }
     }
 
-    private fun entryIds(key: String, pos: String? = null, typed: String = ""): List<Long> =
+    private fun entryIds(key: String, pos: String? = null, exact: String = "", lowered: String = ""): List<Long> =
         (
             if (pos == null) db.rawQuery("SELECT id, lemma FROM entry WHERE key = ? ORDER BY id", arrayOf(key))
             else db.rawQuery("SELECT id, lemma FROM entry WHERE key = ? AND pos = ? ORDER BY id", arrayOf(key, pos))
         ).use { c -> buildList { while (c.moveToNext()) add(c.getLong(0) to c.getString(1)) } }
-            .sortedBy { if (it.second == typed) 0 else 1 }
+            .sortedWith(compareBy(
+                {
+                    when {
+                        it.second == exact -> 0
+                        it.second == lowered -> 1
+                        it.second.equals(lowered, ignoreCase = true) -> 2
+                        else -> 3
+                    }
+                },
+                { it.first },
+            ))
             .map { it.first }
 
     /** The words [key] is an irregular form of, each with the entry that lists it. */
