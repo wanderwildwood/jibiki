@@ -1,6 +1,6 @@
 # Dictionary — Privacy Policy
 
-Last reviewed 17 November 2026.
+Last reviewed 11 December 2026.
 
 ## The short version
 
@@ -36,7 +36,7 @@ Since Dictionary keeps what it stores only on your phone, you can exercise most 
 
 In its own private storage on the phone: a copy of the word list, unpacked from the app on first use, and the last 30 words you looked up, so the search field can offer them again (the "Clear this list" line in the search screen removes them), and whether dark mode is on. Nothing else. The app is left out of Android's backups (`allowBackup="false"`), the word list sits in a folder Android does not back up, and uninstalling the app removes all of it. There is no cloud copy and no copy held by the developer.
 
-The word list is Open English WordNet 2025 (CC BY 4.0), bundled in the app. Looking a word up reads that file on the phone and talks to nothing.
+The word list is Open English WordNet 2025 (CC BY 4.0) and the English Wiktionary (CC BY-SA 4.0), bundled in the app. Looking a word up reads that file on the phone and talks to nothing.
 
 ## Define, and the text you select
 

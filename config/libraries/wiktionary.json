@@ -1,0 +1,14 @@
+{
+  "uniqueId": "english-wiktionary",
+  "name": "English Wiktionary",
+  "description": "The words Open English WordNet does not have, about 421,000 of them, bundled in the app: their meanings, short examples and how they are said, as Wiktextract extracts them and kaikki.org publishes them (edition of 30 October 2026). Changed: only one-word nouns, verbs, adjectives and adverbs, without quotations or forms of other words, converted to a compact database; the wording is unchanged. This part of the word list is shared under the same licence.",
+  "developers": [
+    {
+      "name": "The Wiktionary contributors"
+    }
+  ],
+  "website": "https://en.wiktionary.org",
+  "licenses": [
+    "cc-by-sa-4.0"
+  ]
+}

@@ -37,7 +37,7 @@ ships with.
 
 ## What it does not do
 
-- **Nothing leaves the phone.** The whole word list is inside the app, about 136,000 words.
+- **Nothing leaves the phone.** The whole word list is inside the app, about 557,000 words.
   The app asks for no permissions at all, not even the internet. A word goes to Translate only
   when you press that row.
 - **English only.** One language, done properly, beats several done thinly.
@@ -61,10 +61,22 @@ default.
 ## The word list
 
 [Open English WordNet](https://github.com/globalwordnet/english-wordnet) 2025, the maintained
-continuation of Princeton WordNet, under CC BY 4.0. `data/build-db.py` turns its XML release
-into the SQLite file the app ships, keeping only what the app shows:
+continuation of Princeton WordNet, under CC BY 4.0: about 136,000 words, with their other words,
+opposites and broader words.
 
-    ./data/build-db.py english-wordnet-2025.xml.gz wordnet.db
+The words WordNet does not have (*misprision*, *petrichor*, *doomscroll*, about 421,000 of
+them) come from the [English Wiktionary](https://en.wiktionary.org), under CC BY-SA 4.0, as
+[Wiktextract](https://github.com/tatuylonen/wiktextract) extracts it and
+[kaikki.org](https://kaikki.org/dictionary/English/) publishes it. Only one-word nouns, verbs,
+adjectives and adverbs are taken, with their meanings, short examples and how they are said;
+quotations and forms of other words are left out. A word from Wiktionary has no other words
+listed under it, since Wiktionary does not keep them the way WordNet does. That part of the
+word list stays under CC BY-SA 4.0.
+
+`data/build-db.py` turns both into the SQLite file the app ships, keeping only what the app
+shows:
+
+    ./data/build-db.py english-wordnet-2025.xml.gz wordnet.db kaikki.org-dictionary-English.jsonl.gz
     gzip -9 -n -c wordnet.db > app/src/main/assets/wordnet.db.gz
 
 The file is unpacked into the app's own storage the first time it opens, which takes a moment
@@ -113,5 +125,6 @@ the GNU General Public License for more details.
 You should have received a copy of the GNU General Public License along with this program. If
 not, see <https://www.gnu.org/licenses/>.
 
-The word list is Open English WordNet 2025, CC BY 4.0, from Princeton WordNet 3.0. Icons are
+The word list is Open English WordNet 2025, CC BY 4.0, from Princeton WordNet 3.0, and the
+English Wiktionary, CC BY-SA 4.0, by its contributors. Icons are
 from Material Symbols, Apache 2.0.

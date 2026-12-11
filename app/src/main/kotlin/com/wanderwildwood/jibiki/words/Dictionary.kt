@@ -29,8 +29,31 @@ data class Entry(
 data class Found(val word: String, val entries: List<Entry>)
 
 /**
- * The word list: Open English WordNet, built into SQLite by `data/build-db.py` and shipped
- * compressed in the APK. It is unpacked once into the app's own storage, because SQLite cannot
+ * One meaning per entry of a word the English Wiktionary has and WordNet does not, as
+ * `data/build-db.py` stores them: meanings apart by U+001E, and within one the definition and
+ * then its examples apart by U+001F. Such a meaning has no other words and no relations.
+ */
+internal fun wiktionarySenses(stored: String): List<Sense> =
+    stored.split('\u001e').filter { it.isNotBlank() }.map { meaning ->
+        val parts = meaning.split('\u001f')
+        Sense(parts.first(), parts.drop(1).filter { it.isNotBlank() }, emptyList(), emptyList(), emptyList())
+    }
+
+/**
+ * Which of several entries spelled alike leads: the spelling as selected, then all lower case,
+ * then any other casing, then the rest.
+ */
+internal fun spellingRank(lemma: String, exact: String, lowered: String): Int = when {
+    lemma == exact -> 0
+    lemma == lowered -> 1
+    lemma.equals(lowered, ignoreCase = true) -> 2
+    else -> 3
+}
+
+/**
+ * The word list: Open English WordNet, with the words it lacks from the English Wiktionary
+ * (table `wikt`, one row per word and part of speech), built into SQLite by
+ * `data/build-db.py` and shipped compressed in the APK. It is unpacked once into the app's own storage, because SQLite cannot
  * open a file inside an APK, and again only when a new edition ships.
  */
 class Dictionary private constructor(private val db: SQLiteDatabase) {
@@ -42,8 +65,8 @@ class Dictionary private constructor(private val db: SQLiteDatabase) {
      * The word as selected comes first.
      */
     fun lookUp(selection: String): List<Found> {
-        val found = LinkedHashMap<String, MutableList<Long>>()
-        fun add(key: String, ids: List<Long>) {
+        val found = LinkedHashMap<String, MutableList<Hit>>()
+        fun add(key: String, ids: List<Hit>) {
             if (ids.isEmpty()) return
             val list = found.getOrPut(key) { mutableListOf() }
             ids.forEach { if (it !in list) list += it }
@@ -55,13 +78,18 @@ class Dictionary private constructor(private val db: SQLiteDatabase) {
         for (spelling in Forms.spellings(Forms.clean(selection))) {
             add(spelling, entryIds(spelling, exact = tidySelection, lowered = lowered))
             // The entry that owns the form first: "ran" is "run" the verb before "run" the noun.
-            for ((base, owner) in irregular(spelling)) add(base, listOf(owner) + entryIds(base, exact = tidySelection, lowered = lowered))
+            for ((base, owner) in irregular(spelling)) add(base, listOf(Hit.WordNet(owner)) + entryIds(base, exact = tidySelection, lowered = lowered))
             for (base in Forms.bases(spelling)) add(base.word, entryIds(base.word, base.pos, exact = tidySelection, lowered = lowered))
             // "etc." is a word; only when the selection as given is not does "end." become "end".
             if (found.isNotEmpty()) break
         }
-        return found.map { (key, ids) ->
-            val entries = ids.map(::entry)
+        return found.map { (_, hits) ->
+            val entries = hits.map { hit ->
+                when (hit) {
+                    is Hit.WordNet -> entry(hit.id)
+                    is Hit.Wiktionary -> hit.entry
+                }
+            }
             Found(entries.first().lemma, entries)
         }
     }
@@ -70,29 +98,47 @@ class Dictionary private constructor(private val db: SQLiteDatabase) {
     fun startingWith(prefix: String, limit: Int = 40): List<String> {
         val key = Forms.clean(prefix)
         if (key.isEmpty()) return emptyList()
+        // Each table gives its first few in order, so a short prefix never sorts thousands.
         return db.rawQuery(
-            "SELECT DISTINCT lemma FROM entry WHERE key >= ? AND key < ? ORDER BY key, lemma LIMIT ?",
+            """SELECT lemma FROM (
+                   SELECT * FROM (SELECT key, lemma FROM entry WHERE key >= ?1 AND key < ?2 ORDER BY key, lemma LIMIT ?3)
+                   UNION
+                   SELECT * FROM (SELECT key, lemma FROM wikt WHERE key >= ?1 AND key < ?2 ORDER BY key, lemma LIMIT ?3)
+               ) ORDER BY key, lemma LIMIT ?3""",
             arrayOf(key, key + "\uFFFF", limit.toString()),
-        ).use { c -> buildList { while (c.moveToNext()) add(c.getString(0)) } }
+        ).use { c -> buildList { while (c.moveToNext()) add(c.getString(0)) }.distinct() }
     }
 
-    private fun entryIds(key: String, pos: String? = null, exact: String = "", lowered: String = ""): List<Long> =
-        (
+    /** An entry a lookup found: WordNet's by its id, read when the page is made; Wiktionary's read whole. */
+    private sealed interface Hit {
+        data class WordNet(val id: Long) : Hit
+        data class Wiktionary(val entry: Entry) : Hit
+    }
+
+    private fun entryIds(key: String, pos: String? = null, exact: String = "", lowered: String = ""): List<Hit> {
+        val wordNet = (
             if (pos == null) db.rawQuery("SELECT id, lemma FROM entry WHERE key = ? ORDER BY id", arrayOf(key))
             else db.rawQuery("SELECT id, lemma FROM entry WHERE key = ? AND pos = ? ORDER BY id", arrayOf(key, pos))
         ).use { c -> buildList { while (c.moveToNext()) add(c.getLong(0) to c.getString(1)) } }
-            .sortedWith(compareBy(
-                {
-                    when {
-                        it.second == exact -> 0
-                        it.second == lowered -> 1
-                        it.second.equals(lowered, ignoreCase = true) -> 2
-                        else -> 3
-                    }
-                },
-                { it.first },
-            ))
-            .map { it.first }
+            .sortedWith(compareBy({ spellingRank(it.second, exact, lowered) }, { it.first }))
+            .map { Hit.WordNet(it.first) }
+        // build-db.py takes from Wiktionary only words WordNet has no entry or form for, so a
+        // key is in one table or the other, never both.
+        if (wordNet.isNotEmpty()) return wordNet
+        return (
+            if (pos == null) db.rawQuery("SELECT lemma, pos, ipa, senses FROM wikt WHERE key = ?", arrayOf(key))
+            else db.rawQuery("SELECT lemma, pos, ipa, senses FROM wikt WHERE key = ? AND pos = ?", arrayOf(key, pos))
+        ).use { c ->
+            buildList {
+                while (c.moveToNext()) {
+                    add(Entry(c.getString(0), c.getString(1), if (c.isNull(2)) null else c.getString(2), wiktionarySenses(c.getString(3))))
+                }
+            }
+        }
+            .withIndex()
+            .sortedWith(compareBy({ spellingRank(it.value.lemma, exact, lowered) }, { posOrder.indexOf(it.value.pos) }, { it.index }))
+            .map { Hit.Wiktionary(it.value) }
+    }
 
     /** The words [key] is an irregular form of, each with the entry that lists it. */
     private fun irregular(key: String): List<Pair<String, Long>> =
@@ -147,10 +193,13 @@ class Dictionary private constructor(private val db: SQLiteDatabase) {
         }.distinct()
 
     companion object {
+        /** Wiktionary's parts of speech in the order a page shows them, as WordNet lists them. */
+        private val posOrder = listOf("n", "v", "a", "r")
+
         /** Bumped with each edition `data/build-db.py` is run on; it is the database's user_version. */
-        private const val EDITION = 2025001
+        private const val EDITION = 2026001
         /**
-         * ⚠ The source tree holds `assets/wordnet.db.gz`, to keep 16 MB out of git, but the
+         * ⚠ The source tree holds `assets/wordnet.db.gz`, to keep it smaller in git, but the
          * Android asset packer un-gzips any `.gz` asset and stores it under the name without
          * the extension, deflated like everything else in the APK. So it is read by this name,
          * and with no GZIPInputStream.

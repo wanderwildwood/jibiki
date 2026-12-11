@@ -30,7 +30,7 @@ class LicencesTest {
     private val EXPECTED = listOf<String>(
         "com.mudita:MMD", "androidx.compose.material3:material3", "androidx.activity:activity-compose",
         "org.jetbrains.kotlin:kotlin-stdlib", "Lato typeface", "Material Symbols icons",
-        "Open English WordNet 2025", "Princeton WordNet 3.0",
+        "Open English WordNet 2025", "Princeton WordNet 3.0", "English Wiktionary",
     )
 
     @Test fun theBuildListedTheLibraries() {
