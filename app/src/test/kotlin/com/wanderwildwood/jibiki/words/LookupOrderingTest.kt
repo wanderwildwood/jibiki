@@ -66,7 +66,8 @@ class LookupOrderingTest {
             2L to "iceberg",
             3L to "Ic",
         )
-        assertEquals(listOf(1L, 3L, 2L), orderEntries(entries, exact = "Ice", lowered = "ice"))
+        // "Ic" is not "ice" in any casing, so it waits with "iceberg", in id order.
+        assertEquals(listOf(1L, 2L, 3L), orderEntries(entries, exact = "Ice", lowered = "ice"))
     }
 
     @Test
