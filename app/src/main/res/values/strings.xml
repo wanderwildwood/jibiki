@@ -8,12 +8,15 @@
     <string name="cd_back">Back</string>
     <string name="cd_about">About</string>
     <string name="cd_clear">Clear</string>
+    <string name="cd_settings">Settings</string>
 
     <!-- ============================================================ -->
     <!-- Looking a word up -->
 
     <string name="search_hint">A word or phrase</string>
     <string name="search_recent">Looked up lately</string>
+    <!-- The heading over the day's word on the search screen, and its switch in Settings -->
+    <string name="word_of_day">Word of the day</string>
     <string name="unpacking">Unpacking the word list. This happens once.</string>
     <string name="unpack_failed">The word list could not be unpacked. The phone may be short of space; free some and open the app again.</string>
     <string name="read_failed">The word list could not be read. Leave the app and open it again to unpack a fresh copy.</string>
@@ -52,6 +55,11 @@
     <string name="replace_use">Put “%1$s” in place of “%2$s”</string>
     <!-- %1$s is a word -->
     <string name="replace_look_up">Look up “%1$s”</string>
+
+    <!-- ============================================================ -->
+    <!-- Settings -->
+
+    <string name="settings_title">Settings</string>
 
     <!-- ============================================================ -->
     <!-- About -->

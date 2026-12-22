@@ -46,15 +46,16 @@ import com.mudita.mmd.components.text.TextMMD
 import com.mudita.mmd.components.text_field.TextFieldMMD
 import com.mudita.mmd.components.top_app_bar.TopAppBarMMD
 import com.wanderwildwood.jibiki.R
+import com.wanderwildwood.jibiki.words.Daily
 import com.wanderwildwood.jibiki.words.Entry
 import com.wanderwildwood.jibiki.words.Forms
 import com.wanderwildwood.jibiki.words.Found
 import com.wanderwildwood.jibiki.words.Sense
 
-/** The bar every screen has: a title, Back where there is somewhere to go back to, and About. */
+/** The bar of every screen but the search one: a title, Back where there is somewhere to go back to, and About. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun Bar(title: String, onBack: (() -> Unit)?, onAbout: () -> Unit) {
+internal fun Bar(title: String, onBack: (() -> Unit)?, onAbout: () -> Unit) {
     TopAppBarMMD(
         title = { TextMMD(text = title, maxLines = 1, overflow = TextOverflow.Ellipsis) },
         navigationIcon = { if (onBack != null) BarButton(Icons.Back, stringResource(R.string.cd_back), onBack) },
@@ -79,22 +80,30 @@ fun MessageScreen(title: String, message: String, onBack: (() -> Unit)?, onAbout
 
 /**
  * The home screen: a field to type into, and under it either the words that begin with what
- * has been typed, or, while it is empty, the words looked up lately.
+ * has been typed, or, while it is empty, the word of the day (when it is on) and the words
+ * looked up lately. Its bar has the way to Settings, where About is.
  */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SearchScreen(
     query: String,
     onQuery: (String) -> Unit,
     suggestions: List<String>,
     answered: Boolean,
+    daily: Daily?,
     recent: List<String>,
     onClearRecent: () -> Unit,
     onLookUp: (String) -> Unit,
-    onAbout: () -> Unit,
+    onSettings: () -> Unit,
 ) {
     Scaffold(
         containerColor = MaterialTheme.colorScheme.surface,
-        topBar = { Bar(stringResource(R.string.app_name), null, onAbout) },
+        topBar = {
+            TopAppBarMMD(
+                title = { TextMMD(text = stringResource(R.string.app_name), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                actions = { BarButton(Icons.Settings, stringResource(R.string.cd_settings), onSettings) },
+            )
+        },
     ) { padding ->
         Column(Modifier.padding(padding).fillMaxSize()) {
             val focus = remember { FocusRequester() }
@@ -117,6 +126,9 @@ fun SearchScreen(
             }
             val words = if (query.isBlank()) recent else suggestions
             PagedColumn(modifier = Modifier.fillMaxSize(), showCutRow = true) {
+                if (query.isBlank() && daily != null) {
+                    item(key = "daily") { DailyRow(daily) { onLookUp(daily.word) } }
+                }
                 if (query.isBlank() && recent.isNotEmpty()) {
                     item(key = "recent") {
                         TextMMD(
@@ -143,6 +155,31 @@ fun SearchScreen(
                 }
             }
         }
+    }
+}
+
+/** The word of the day and the start of its first meaning; a press opens its page. */
+@Composable
+private fun DailyRow(daily: Daily, onClick: () -> Unit) {
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 8.dp),
+    ) {
+        TextMMD(text = stringResource(R.string.word_of_day), style = MaterialTheme.typography.labelSmall)
+        TextMMD(
+            text = daily.word,
+            style = MaterialTheme.typography.bodyLarge,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.padding(top = 4.dp),
+        )
+        TextMMD(
+            text = daily.meaning,
+            style = MaterialTheme.typography.bodyMedium,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 

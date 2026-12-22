@@ -18,11 +18,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import com.wanderwildwood.jibiki.R
+import com.wanderwildwood.jibiki.words.Daily
+import com.wanderwildwood.jibiki.words.DailyWord
 import com.wanderwildwood.jibiki.words.Dictionary
 import com.wanderwildwood.jibiki.words.Forms
 import com.wanderwildwood.jibiki.words.Found
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import java.time.LocalDate
 
 /**
  * The whole app: a stack of words read, over the search screen.
@@ -64,6 +67,11 @@ fun DictionaryApp(
     // Called on the IO thread; its file is put aside there so the next open unpacks afresh.
     fun failedOn(dict: Dictionary) = Dictionary.discard(context, dict)
     var about by rememberSaveable { mutableStateOf(false) }
+    var settings by rememberSaveable { mutableStateOf(false) }
+    var wordOfDay by remember { mutableStateOf(Settings.wordOfDay(context)) }
+    // Asked again on every return to the app, which may be left open past midnight.
+    var today by remember { mutableStateOf(LocalDate.now()) }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { today = LocalDate.now() }
     val stack = rememberSaveable(saver = listSaver()) { mutableStateListOf<String>().apply { start?.let(::add) } }
     var offered by remember { mutableStateOf<String?>(null) }
     val onAbout = { about = true }
@@ -82,10 +90,24 @@ fun DictionaryApp(
         }
     }
     BackHandler(enabled = stack.isNotEmpty()) { back() }
+    BackHandler(enabled = settings) { settings = false }
 
     val dict = dictionary
     if (about) AboutDialog(onDismiss = { about = false })
-    if (dict == null) {
+    // Held out here, like the last search answer, so coming Back to the search screen has it at once.
+    val daily by produceState<Daily?>(null, dict, wordOfDay, today) {
+        value = if (dict == null || !wordOfDay) null else withContext(Dispatchers.IO) {
+            runCatching { DailyWord.on(context, dict, today) }.getOrNull()
+        }
+    }
+    if (settings) {
+        SettingsScreen(
+            wordOfDay = wordOfDay,
+            onWordOfDay = { Settings.setWordOfDay(context, it); wordOfDay = it },
+            onBack = { settings = false },
+            onAbout = onAbout,
+        )
+    } else if (dict == null) {
         MessageScreen(
             title = stringResource(R.string.app_name),
             message = if (readFailed) stringResource(R.string.read_failed) else when (val l = loading) {
@@ -115,10 +137,11 @@ fun DictionaryApp(
             onQuery = { query = it },
             suggestions = suggested.words,
             answered = suggested.query == query,
+            daily = daily,
             recent = recent,
             onClearRecent = { Recent.clear(context); recent = emptyList() },
             onLookUp = { stack.add(it) },
-            onAbout = onAbout,
+            onSettings = { settings = true },
         )
     } else saved.SaveableStateProvider(pageKey(stack.size, stack.last())) {
         val word = stack.last()

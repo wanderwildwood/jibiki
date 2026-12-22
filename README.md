@@ -34,6 +34,9 @@ ships with.
   ones you looked up lately.
 - **Translate, for a word it does not have.** A word that is not in the dictionary gets one
   row under the near words that hands it to Translate, when Translate is on the phone.
+- **A word of the day, if you want one.** Off until you turn it on in Settings; then a word and
+  its meaning sit under the search field, a new one each day, from a list of about 500 chosen
+  by hand. It is picked on the phone by the date: no internet, no notification.
 
 ## What it does not do
 
@@ -41,8 +44,8 @@ ships with.
   The app asks for no permissions at all, not even the internet. A word goes to Translate only
   when you press that row.
 - **English only.** One language, done properly, beats several done thinly.
-- **No word of the day, no history synced anywhere, no account.** The recent list is kept on
-  the phone and goes when the app does.
+- **No history synced anywhere, no account.** The recent list is kept on the phone and goes
+  when the app does.
 
 ## Which apps show Define
 
