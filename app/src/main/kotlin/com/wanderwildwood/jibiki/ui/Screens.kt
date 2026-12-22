@@ -23,6 +23,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.rememberCoroutineScope
@@ -82,6 +83,9 @@ fun MessageScreen(title: String, message: String, onBack: (() -> Unit)?, onAbout
  * The home screen: a field to type into, and under it either the words that begin with what
  * has been typed, or, while it is empty, the word of the day (when it is on) and the words
  * looked up lately. Its bar has the way to Settings, where About is.
+ *
+ * Until [ready] the day's word is still being read, and the words looked up lately wait for it:
+ * a row put in above a list already drawn is scrolled out of sight, and moves the rest.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -91,6 +95,7 @@ fun SearchScreen(
     suggestions: List<String>,
     answered: Boolean,
     daily: Daily?,
+    ready: Boolean,
     recent: List<String>,
     onClearRecent: () -> Unit,
     onLookUp: (String) -> Unit,
@@ -125,7 +130,9 @@ fun SearchScreen(
                 if (query.isNotEmpty()) BarButton(Icons.Close, stringResource(R.string.cd_clear)) { onQuery("") }
             }
             val words = if (query.isBlank()) recent else suggestions
-            PagedColumn(modifier = Modifier.fillMaxSize(), showCutRow = true) {
+            // Two lists, not one that changes: a word in both would hold its place on the screen
+            // when the field is cleared, with the day's word out of sight above it.
+            if (ready || query.isNotBlank()) key(query.isBlank()) { PagedColumn(modifier = Modifier.fillMaxSize(), showCutRow = true) {
                 if (query.isBlank() && daily != null) {
                     item(key = "daily") { DailyRow(daily) { onLookUp(daily.word) } }
                 }
@@ -153,7 +160,7 @@ fun SearchScreen(
                         )
                     }
                 }
-            }
+            } }
         }
     }
 }

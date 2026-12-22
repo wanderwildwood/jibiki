@@ -95,9 +95,10 @@ fun DictionaryApp(
     val dict = dictionary
     if (about) AboutDialog(onDismiss = { about = false })
     // Held out here, like the last search answer, so coming Back to the search screen has it at once.
-    val daily by produceState<Daily?>(null, dict, wordOfDay, today) {
+    // Null while it is not known yet, which is not the same as there being no word to show.
+    val daily by produceState<DailyAnswer?>(null, dict, wordOfDay, today) {
         value = if (dict == null || !wordOfDay) null else withContext(Dispatchers.IO) {
-            runCatching { DailyWord.on(context, dict, today) }.getOrNull()
+            DailyAnswer(runCatching { DailyWord.on(context, dict, today) }.getOrNull())
         }
     }
     if (settings) {
@@ -137,7 +138,8 @@ fun DictionaryApp(
             onQuery = { query = it },
             suggestions = suggested.words,
             answered = suggested.query == query,
-            daily = daily,
+            daily = daily?.daily?.takeIf { wordOfDay },
+            ready = !wordOfDay || daily != null,
             recent = recent,
             onClearRecent = { Recent.clear(context); recent = emptyList() },
             onLookUp = { stack.add(it) },
@@ -202,6 +204,8 @@ fun DictionaryApp(
         )
     }
 }
+
+private data class DailyAnswer(val daily: Daily?)
 
 private data class Suggested(val query: String, val words: List<String>)
 
