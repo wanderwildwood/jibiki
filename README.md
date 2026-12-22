@@ -14,7 +14,7 @@ ships with.
 
 | | |
 |---|---|
-| ![Looking a word up, with the words looked up lately](screenshots/1-search.png) | ![What the word means, and its other words](screenshots/2-word.png) |
+| ![The word of the day under the search field, over the words looked up lately](screenshots/1-search.png) | ![What the word means, and its other words](screenshots/2-word.png) |
 | ![Define, from a word chosen in another app](screenshots/3-define.png) | ![A word with its other forms on the same page](screenshots/4-forms.png) |
 
 ## What it does
