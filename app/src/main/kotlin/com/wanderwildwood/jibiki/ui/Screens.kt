@@ -51,6 +51,7 @@ import com.wanderwildwood.jibiki.words.Entry
 import com.wanderwildwood.jibiki.words.Forms
 import com.wanderwildwood.jibiki.words.Found
 import com.wanderwildwood.jibiki.words.Sense
+import com.wanderwildwood.jibiki.words.pronunciation
 
 /** The bar of every screen but the search one: a title, Back where there is somewhere to go back to, and About. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -299,10 +300,10 @@ fun WordScreen(
 private fun Heading(found: Found) {
     // One spoken form for the heading: the first entry that has one. "Bank" the noun and the
     // verb sound the same; where parts of speech differ ("record"), each says its own below.
-    val ipa = found.entries.firstNotNullOfOrNull { it.ipa }
+    val ipa = found.entries.firstNotNullOfOrNull { pronunciation(it.ipa) }
     Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp)) {
         TextMMD(text = found.word, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-        if (ipa != null) TextMMD(text = "/$ipa/", style = MaterialTheme.typography.bodyMedium)
+        if (ipa != null) TextMMD(text = ipa, style = MaterialTheme.typography.bodyMedium)
     }
 }
 

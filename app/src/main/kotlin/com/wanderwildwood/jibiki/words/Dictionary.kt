@@ -40,6 +40,21 @@ internal fun wiktionarySenses(stored: String): List<Sense> =
     }
 
 /**
+ * A stored pronunciation as the page shows it. WordNet's come bare and are put between
+ * slashes. Wiktionary's already carry their own marks, /.../ or [...], sometimes several
+ * in one field, and are shown as they are; a few lack the closing slash.
+ */
+internal fun pronunciation(stored: String?): String? {
+    val said = stored?.trim().orEmpty()
+    return when {
+        said.isEmpty() -> null
+        said.first() == '/' -> if (said.count { it == '/' } == 1) "$said/" else said
+        said.first() == '[' || said.first() == '\u2afd' -> said
+        else -> "/$said/"
+    }
+}
+
+/**
  * Which of several entries spelled alike leads: the spelling as selected, then all lower case,
  * then any other casing, then the rest.
  */
