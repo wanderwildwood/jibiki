@@ -28,6 +28,15 @@ class LanguagesTest {
     }
 
     @Test
+    fun theWordMeantComesBeforeNamesAndPhrases() {
+        fun word(name: String, meanings: Int) =
+            Found(name, listOf(Entry(name, "", null, List(meanings) { Sense("x", emptyList(), emptyList(), emptyList(), emptyList()) })), "Polski")
+        val found = listOf(word("Ida", 1), word("iść na dno", 3), word("ida", 1), word("iść", 9))
+        assertEquals(listOf("iść", "ida", "Ida", "iść na dno"), Languages.inOrder(found, "idę").map { it.word })
+        assertEquals("Ida", Languages.inOrder(found, "Ida").first().word)
+    }
+
+    @Test
     fun listsOfSeveralLanguagesAreOneAlphabet() {
         val merged = Languages.merged(
             listOf("gar", "garble", "garden"),

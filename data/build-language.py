@@ -33,6 +33,8 @@ LABELS = {
     "pl": {"colloquial": "potoczne", "obsolete": "przestarzałe", "dated": "dawne", "archaic": "dawne", "metaphoric": "przenośnie", "figuratively": "przenośnie",
            "derogatory": "pogardliwe", "formal": "oficjalne", "literary": "książkowe", "regional": "regionalne", "slang": "slang", "vulgar": "wulgarne", "historical": "historyczne", "rare": "rzadkie"},
 }
+# Left over where a translation of several words was taken apart.
+STRAY = {"the", "a", "an", "to", "of", "in", "on", "at", "by", "-", "—"}
 _SPECIAL = {"ß": "ss", "æ": "ae", "œ": "oe", "ø": "o", "đ": "d", "ł": "l", "ı": "i"}
 
 
@@ -78,10 +80,12 @@ def read(code, lines):
             continue
         genders = [GENDER[t] for t in e.get("tags", []) if t in GENDER] if e.get("pos") == "noun" else []
         kind = tidy(e.get("pos_title") or e.get("pos") or "")
-        if genders:
+        # Spanish says it in the name already: "Sustantivo femenino".
+        if genders and not any(w in kind.lower() for w in ("masculin", "femenin", "féminin", "neutr")):
             kind += ", " + "/".join(dict.fromkeys(genders))
         ipa = next((x["ipa"] for x in e.get("sounds", []) if x.get("ipa") and "…" not in x["ipa"]), None)
-        english = list(dict.fromkeys(tidy(t["word"]) for t in e.get("translations", []) if t.get("lang_code") == "en" and t.get("word")))[:TRANSLATIONS]
+        english = list(dict.fromkeys(w for t in e.get("translations", []) if t.get("lang_code") == "en" and t.get("word")
+                                     and (w := tidy(t["word"]).replace(" '", "'")).lower() not in STRAY))[:TRANSLATIONS]
         row = words.setdefault((fold(lemma), lemma), [])
         same = next((r for r in row if r[0] == kind), None)
         if same:

@@ -144,13 +144,13 @@ object Languages {
             keys += spelling
             db.rawQuery("SELECT base FROM form WHERE key = ? ORDER BY base LIMIT 6", arrayOf(spelling))
                 .use { c -> while (c.moveToNext()) keys += c.getString(0) }
-            val found = keys.flatMap { words(language, db, it, exact) }
-            if (found.isNotEmpty()) return found
+            val found = keys.flatMap { words(language, db, it) }
+            if (found.isNotEmpty()) return inOrder(found, exact)
         }
         return emptyList()
     }
 
-    private fun words(language: Language, db: SQLiteDatabase, key: String, exact: String): List<Found> {
+    private fun words(language: Language, db: SQLiteDatabase, key: String): List<Found> {
         val byLemma = LinkedHashMap<String, MutableList<Entry>>()
         db.rawQuery("SELECT lemma, kind, ipa, senses, english FROM word WHERE key = ? ORDER BY lemma, part", arrayOf(key)).use { c ->
             while (c.moveToNext()) {
@@ -165,7 +165,22 @@ object Languages {
             }
         }
         return byLemma.map { (lemma, entries) -> Found(lemma, entries, language.name) }
-            .sortedBy { spellingRank(it.word, exact, exact.lowercase()) }
+    }
+
+    /**
+     * The word as typed first; then single words before phrases, common words before names when
+     * no capital was typed, and the word with more to say first: "idę" is "iść" before "Ida".
+     */
+    internal fun inOrder(found: List<Found>, exact: String): List<Found> {
+        val typedLower = exact.firstOrNull()?.isLowerCase() == true
+        return found.sortedWith(
+            compareBy(
+                { spellingRank(it.word, exact, exact.lowercase()) },
+                { ' ' in it.word },
+                { typedLower && it.word.first().isUpperCase() },
+                { -it.entries.sumOf { e -> e.senses.size } },
+            ),
+        )
     }
 
     /**
