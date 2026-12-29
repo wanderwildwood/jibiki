@@ -2,6 +2,7 @@ package com.wanderwildwood.jibiki.ui
 
 import android.content.Context
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -44,14 +45,14 @@ fun SettingsScreen(
             contentPadding = PaddingValues(start = 20.dp, end = 12.dp),
         ) {
             item(key = "top") { Spacer(Modifier.height(8.dp)) }
-            item(key = "daily") { SwitchRow(stringResource(R.string.word_of_day), wordOfDay, onWordOfDay) }
+            item(key = "daily") { SwitchRow(stringResource(R.string.word_of_day), stringResource(R.string.word_of_day_note), wordOfDay, onWordOfDay) }
         }
     }
 }
 
 /** A setting that is on or off: the whole row takes the press. */
 @Composable
-private fun SwitchRow(title: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+private fun SwitchRow(title: String, note: String, checked: Boolean, onChange: (Boolean) -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -61,7 +62,10 @@ private fun SwitchRow(title: String, checked: Boolean, onChange: (Boolean) -> Un
             .padding(vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        TextMMD(text = title, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+        Column(Modifier.weight(1f)) {
+            TextMMD(text = title, style = MaterialTheme.typography.bodyMedium)
+            TextMMD(text = note, style = MaterialTheme.typography.labelSmall)
+        }
         Spacer(Modifier.width(12.dp))
         SwitchMMD(checked = checked, onCheckedChange = null)
     }
