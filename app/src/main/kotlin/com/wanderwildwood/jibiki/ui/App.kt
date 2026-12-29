@@ -23,6 +23,7 @@ import com.wanderwildwood.jibiki.words.DailyWord
 import com.wanderwildwood.jibiki.words.Dictionary
 import com.wanderwildwood.jibiki.words.Forms
 import com.wanderwildwood.jibiki.words.Found
+import com.wanderwildwood.jibiki.words.Languages
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.time.LocalDate
@@ -125,7 +126,7 @@ fun DictionaryApp(
         // is read, and "nothing matches" is only said once the answer for this query is in.
         val suggested by produceState(lastSuggested, query) {
             val words = withContext(Dispatchers.IO) {
-                runCatching { dict.startingWith(query) }.onFailure { failedOn(dict) }.getOrNull()
+                runCatching { Languages.merged(dict.startingWith(query), Languages.startingWith(context, query)) }.onFailure { failedOn(dict) }.getOrNull()
             }
             if (words == null) broken = dict else {
                 value = Suggested(query, words)
@@ -156,7 +157,7 @@ fun DictionaryApp(
             val page by produceState<Page?>(null, word) {
                 val read = withContext(Dispatchers.IO) {
                     runCatching {
-                        val found = dict.lookUp(word)
+                        val found = dict.lookUp(word) + Languages.lookUp(context, word)
                         Page(found, if (found.isEmpty()) nearby(dict, word) else emptyList())
                     }.onFailure { failedOn(dict) }.getOrNull()
                 }

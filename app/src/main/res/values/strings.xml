@@ -53,6 +53,8 @@
     <string name="near">Near</string>
     <!-- Before the broader word a noun or verb is a kind of: "A kind of: tree" -->
     <string name="kind_of">A kind of</string>
+    <!-- Before the English for a word of another language: "In English: garden" -->
+    <string name="in_english">In English</string>
 
     <!-- When the selection came from a field that can be written in -->
     <!-- %1$s is the word picked, %2$s the word it would replace -->
@@ -64,6 +66,18 @@
     <!-- Settings -->
 
     <string name="settings_title">Settings</string>
+    <!-- The languages the word list has: English and the ones opened from a file -->
+    <string name="languages">Languages</string>
+    <string name="languages_note">English is in the app. For another language, get its file from the Dictionary page on GitHub, then open it here.</string>
+    <string name="language_get">Get a language file</string>
+    <string name="language_open">Open a language file</string>
+    <string name="language_adding">Reading the file. This can take a minute.</string>
+    <string name="language_not_one">That is not a language file for this version of Dictionary.</string>
+    <string name="language_failed">The file could not be read or kept. The phone may be short of space.</string>
+    <!-- %1$s is the number of words, already written the way the phone writes numbers -->
+    <string name="language_words">%1$s words</string>
+    <string name="language_remove">Remove</string>
+    <string name="language_remove_again">Tap again to remove</string>
 
     <!-- ============================================================ -->
     <!-- About -->

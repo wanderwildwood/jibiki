@@ -19,6 +19,8 @@
         </intent>
         <!-- "Translate" under a word not found is offered only when Translate is on the phone. -->
         <package android:name="com.wanderwildwood.tsuyaku" />
+        <!-- Files, whose own screen opens a language file when Files is installed. -->
+        <package android:name="com.wanderwildwood.tana" />
     </queries>
 
     <application

@@ -19,14 +19,23 @@ data class Sense(
 /** A word as one part of speech: "bank" the noun and "bank" the verb are two of these. */
 data class Entry(
     val lemma: String,
-    /** n, v, a or r. */
+    /** n, v, a or r; empty for a word of another language, which has its [kind]. */
     val pos: String,
     val ipa: String?,
     val senses: List<Sense>,
+    /** The part of speech in the word's own language, with its gender: "Substantiv, m". */
+    val kind: String? = null,
+    /** The word in English, for a word of another language. */
+    val english: List<String> = emptyList(),
 )
 
 /** What a lookup found: the word it settled on, and every part of speech it is. */
-data class Found(val word: String, val entries: List<Entry>)
+data class Found(
+    val word: String,
+    val entries: List<Entry>,
+    /** The language it is from, in that language's own name; null for English. */
+    val language: String? = null,
+)
 
 /**
  * One meaning per entry of a word the English Wiktionary has and WordNet does not, as

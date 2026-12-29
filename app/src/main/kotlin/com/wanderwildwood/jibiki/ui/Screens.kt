@@ -264,7 +264,7 @@ fun WordScreen(
             found.mapIndexed { i, f ->
                 if (i > 0) index++
                 val at = index
-                index += 1 + f.entries.sumOf { 1 + it.senses.size }
+                index += 1 + f.entries.sumOf { 1 + it.senses.size + if (it.english.isEmpty()) 0 else 1 }
                 at
             }
         }
@@ -274,8 +274,8 @@ fun WordScreen(
                 // should not sit forty meanings down with nothing to say it is there.
                 item(key = "jump") {
                     Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 8.dp)) {
-                        WordList(stringResource(R.string.on_this_page), found.map { it.word }) { word ->
-                            val i = found.indexOfFirst { it.word == word }
+                        WordList(stringResource(R.string.on_this_page), found.map(::jumpName)) { name ->
+                            val i = found.indexOfFirst { jumpName(it) == name }
                             scope.launch { list.scrollToItem(headings[i]) }
                         }
                     }
@@ -308,6 +308,9 @@ fun WordScreen(
                 item(key = "head:$i") { Heading(f) }
                 f.entries.forEachIndexed { j, entry ->
                     item(key = "pos:$i:$j") { PartOfSpeech(entry) }
+                    if (entry.english.isNotEmpty()) item(key = "english:$i:$j") {
+                        Column(Modifier.padding(horizontal = 20.dp)) { WordList(stringResource(R.string.in_english), entry.english, onWord) }
+                    }
                     entry.senses.forEachIndexed { k, sense ->
                         item(key = "sense:$i:$j:$k") { SenseBlock(k + 1, entry.pos, sense, onWord) }
                     }
@@ -317,12 +320,16 @@ fun WordScreen(
     }
 }
 
+/** "chat" and "chat (Français)": one page can have the same word in two languages. */
+private fun jumpName(found: Found) = if (found.language == null) found.word else "${found.word} (${found.language})"
+
 @Composable
 private fun Heading(found: Found) {
     // One spoken form for the heading: the first entry that has one. "Bank" the noun and the
     // verb sound the same; where parts of speech differ ("record"), each says its own below.
     val ipa = found.entries.firstNotNullOfOrNull { pronunciation(it.ipa) }
     Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp)) {
+        if (found.language != null) TextMMD(text = found.language, style = MaterialTheme.typography.labelSmall)
         TextMMD(text = found.word, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
         if (ipa != null) TextMMD(text = ipa, style = MaterialTheme.typography.bodyMedium)
     }
@@ -335,7 +342,7 @@ private fun PartOfSpeech(entry: Entry) {
         modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 4.dp),
     ) {
         TextMMD(
-            text = stringResource(posName(entry.pos)),
+            text = entry.kind ?: stringResource(posName(entry.pos)),
             style = MaterialTheme.typography.titleSmall,
             fontStyle = FontStyle.Italic,
         )
