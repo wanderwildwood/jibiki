@@ -15,6 +15,8 @@
 
     <string name="search_hint">A word or phrase</string>
     <string name="search_recent">Looked up lately</string>
+    <!-- On the start screen until a word has been looked up; "Define" is define_label -->
+    <string name="search_define">You can also look up a word from another app: select it and choose Define. Not every app offers this.</string>
     <!-- The heading over the day's word on the search screen, and its switch in Settings -->
     <string name="word_of_day">Word of the day</string>
     <!-- Under that switch in Settings -->

@@ -141,6 +141,16 @@ fun SearchScreen(
                 if (query.isBlank() && daily != null) {
                     item(key = "daily") { DailyRow(daily) { onLookUp(daily.word) } }
                 }
+                // With nothing looked up yet, the screen says there is another way in.
+                if (query.isBlank() && recent.isEmpty()) {
+                    item(key = "define") {
+                        TextMMD(
+                            text = stringResource(R.string.search_define),
+                            style = MaterialTheme.typography.bodyMedium,
+                            modifier = Modifier.padding(20.dp),
+                        )
+                    }
+                }
                 if (query.isBlank() && recent.isNotEmpty()) {
                     item(key = "recent") {
                         TextMMD(
