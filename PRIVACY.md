@@ -46,7 +46,7 @@ Define appears in the menu over text selected in another app. When you choose it
 
 None. The manifest has no `uses-permission` line. It carries four `queries` entries, which let the app see whether these are installed and grant no access to anything on the phone:
 
-- Home, whose dark mode switch the app follows when Home is on the phone. The app asks Home only whether dark mode is on.
+- Home, the author's launcher, whose dark mode switch the app follows when Home is on the phone, as it follows the phone's own dark setting. The app asks Home only whether dark mode is on, and the answer is read and kept on the phone.
 - A browser, so About can say when there is none to open its links.
 - Apps that offer a text action, so the search field's selection menu can list them behind its ⋮.
 - Translate, so a word not found can offer to open it in Translate.
@@ -55,7 +55,7 @@ None. The manifest has no `uses-permission` line. It carries four `queries` entr
 
 No one. The app contacts no host.
 
-Text goes to another app on the phone only when you send it there: pressing Translate under a word not found opens that word in the Translate app, and choosing another app's action from the search field's selection menu hands it the selected text. That app then handles the text under its own policy. The email address in About opens your mail app, only when you press it.
+Text goes to another app on the phone only when you send it there: pressing Translate under a word not found opens that word in the Translate app, and choosing another app's action from the search field's selection menu hands it the selected text. That app then handles the text under its own terms and privacy policy. The email address in About opens your mail app, only when you press it.
 
 In About, "feed the llamas" opens a donation page (square.link) and wanderthe.dev opens the author's website, in your browser and only when you press them. The app does not fetch either page and learns nothing about whether you went.
 
