@@ -144,6 +144,7 @@ fun DictionaryApp(
             onClearRecent = { Recent.clear(context); recent = emptyList() },
             onLookUp = { stack.add(it) },
             onSettings = { settings = true },
+            onAbout = onAbout,
         )
     } else saved.SaveableStateProvider(pageKey(stack.size, stack.last())) {
         val word = stack.last()

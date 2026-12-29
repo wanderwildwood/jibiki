@@ -82,7 +82,7 @@ fun MessageScreen(title: String, message: String, onBack: (() -> Unit)?, onAbout
 /**
  * The home screen: a field to type into, and under it either the words that begin with what
  * has been typed, or, while it is empty, the word of the day (when it is on) and the words
- * looked up lately. Its bar has the way to Settings, where About is.
+ * looked up lately. Its bar has the way to Settings and to About.
  *
  * Until [ready] the day's word is still being read, and the words looked up lately wait for it:
  * a row put in above a list already drawn is scrolled out of sight, and moves the rest.
@@ -100,13 +100,18 @@ fun SearchScreen(
     onClearRecent: () -> Unit,
     onLookUp: (String) -> Unit,
     onSettings: () -> Unit,
+    onAbout: () -> Unit,
 ) {
     Scaffold(
         containerColor = MaterialTheme.colorScheme.surface,
         topBar = {
             TopAppBarMMD(
                 title = { TextMMD(text = stringResource(R.string.app_name), maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                actions = { BarButton(Icons.Settings, stringResource(R.string.cd_settings), onSettings) },
+                actions = {
+                    BarButton(Icons.Settings, stringResource(R.string.cd_settings), onSettings)
+                    // Last, so About is in the same corner as on every other screen.
+                    BarButton(Icons.Info, stringResource(R.string.cd_about), onAbout)
+                },
             )
         },
     ) { padding ->
