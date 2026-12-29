@@ -84,6 +84,9 @@ def read(code, lines):
         if genders and not any(w in kind.lower() for w in ("masculin", "femenin", "féminin", "neutr")):
             kind += ", " + "/".join(dict.fromkeys(genders))
         ipa = next((x["ipa"] for x in e.get("sounds", []) if x.get("ipa") and "…" not in x["ipa"]), None)
+        # French Wiktionary writes \\ʃa\\, at times with a remark before them; the app puts its own.
+        if ipa and "\\" in ipa:
+            ipa = next((x.strip() for x in ipa.split("\\")[1:] if x.strip()), None)
         english = list(dict.fromkeys(w for t in e.get("translations", []) if t.get("lang_code") == "en" and t.get("word")
                                      and (w := tidy(t["word"]).replace(" '", "'")).lower() not in STRAY))[:TRANSLATIONS]
         row = words.setdefault((fold(lemma), lemma), [])
