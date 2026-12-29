@@ -283,8 +283,14 @@ fun WordScreen(
                 }
                 for (word in near) item(key = "near:$word") { WordRow(word) { onWord(word) } }
                 // After the near words, which are more often what was meant: a typing slip.
+                // A button, so it does not read as one more of the near words.
                 if (onTranslate != null) item(key = "translate") {
-                    WordRow(stringResource(R.string.not_found_translate, title), onTranslate)
+                    HouseButton(
+                        label = stringResource(R.string.not_found_translate, title),
+                        onClick = onTranslate,
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 16.dp),
+                        maxLines = 3,
+                    )
                 }
             }
             found.forEachIndexed { i, f ->
