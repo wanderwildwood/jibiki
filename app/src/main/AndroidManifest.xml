@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- No permissions at all: the whole word list is inside the app. -->
+    <!-- No permissions at all: the English word list is inside the app, and another
+         language is a file the user opens. -->
 
     <!-- The other apps that act on selected text, so the search field's selection menu can
          list them behind its ⋮ as every other app of this shop does. -->

@@ -34,16 +34,22 @@ ships with.
   ones you looked up lately.
 - **Translate, for a word it does not have.** A word that is not in the dictionary gets one
   row under the near words that hands it to Translate, when Translate is on the phone.
+- **Other languages, if you add them.** German, French, Spanish and Polish each come as a file:
+  *Settings*, *Get a language file*, then *Open a language file*. One search then looks in
+  English and in every language you have added, finds a word under its endings (*fui* opens
+  *ir*, *Häuser* opens *Haus*), explains it in its own language, and gives the English for it
+  where the Wiktionary has it.
 - **A word of the day, if you want one.** Off until you turn it on in Settings; then a word and
   its meaning sit under the search field, a new one each day, from a list of about 500 chosen
   by hand. It is picked on the phone by the date: no internet, no notification.
 
 ## What it does not do
 
-- **Nothing leaves the phone.** The whole word list is inside the app, about 557,000 words.
+- **Nothing leaves the phone.** The English word list, about 557,000 words, is inside the
+  app; another language is a file you open in it.
   The app asks for no permissions at all, not even the internet. A word goes to Translate only
   when you press that row.
-- **English only.** One language, done properly, beats several done thinly.
+- **No translation of sentences.** It explains words, one at a time.
 - **No history synced anywhere, no account.** The recent list is kept on the phone and goes
   when the app does.
 
@@ -81,6 +87,13 @@ shows:
 
     ./data/build-db.py english-wordnet-2025.xml.gz wordnet.db kaikki.org-dictionary-English.jsonl.gz
     gzip -9 -n -c wordnet.db > app/src/main/assets/wordnet.db.gz
+
+The language files are made the same way by `data/build-language.py`, each from the Wiktionary
+written in that language, under CC BY-SA 4.0, as Wiktextract extracts it and kaikki.org
+publishes it: the meanings, short examples without a source, how a word is said, its other
+forms, and the English for it. They are on the
+[languages page](https://github.com/wanderwildwood/jibiki/releases/tag/languages), and stay
+under CC BY-SA 4.0.
 
 The file is unpacked into the app's own storage the first time it opens, which takes a moment
 once and never again until a new edition ships.
@@ -129,5 +142,6 @@ You should have received a copy of the GNU General Public License along with thi
 not, see <https://www.gnu.org/licenses/>.
 
 The word list is Open English WordNet 2025, CC BY 4.0, from Princeton WordNet 3.0, and the
-English Wiktionary, CC BY-SA 4.0, by its contributors. Icons are
+English Wiktionary, CC BY-SA 4.0, by its contributors. The language files are from the German,
+French, Spanish and Polish Wiktionaries, CC BY-SA 4.0, by their contributors. Icons are
 from Material Symbols, Apache 2.0.

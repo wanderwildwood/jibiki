@@ -1,0 +1,14 @@
+{
+  "uniqueId": "wiktionary-languages",
+  "name": "German, French, Spanish and Polish Wiktionaries",
+  "description": "The language files that can be added in Settings, not bundled in the app: meanings, short examples, how words are said, their forms and the English for them, as Wiktextract extracts them and kaikki.org publishes them (editions of December 2026). Changed: only words of the file's own language, without quotations, converted to a compact database; the wording is unchanged. The files are shared under the same licence.",
+  "developers": [
+    {
+      "name": "The Wiktionary contributors"
+    }
+  ],
+  "website": "https://www.wiktionary.org",
+  "licenses": [
+    "cc-by-sa-4.0"
+  ]
+}

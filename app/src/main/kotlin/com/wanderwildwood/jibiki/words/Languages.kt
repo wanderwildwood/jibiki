@@ -169,15 +169,21 @@ object Languages {
 
     /**
      * The word as typed first; then single words before phrases, common words before names when
-     * no capital was typed, and the word with more to say first: "idę" is "iść" before "Ida".
+     * no capital was typed, a word whose accents are the typed ones before its double without
+     * them ("schönes" is "schön" before "schon"), and the word with more to say first: "idę" is
+     * "iść" before "Ida".
      */
     internal fun inOrder(found: List<Found>, exact: String): List<Found> {
         val typedLower = exact.firstOrNull()?.isLowerCase() == true
+        fun begins(word: String) = exact.startsWith(word, ignoreCase = true)
+        val begun = found.filter { begins(it.word) }.map { Forms.clean(it.word) to it.word.lowercase() }
+        fun otherAccents(word: String) = !begins(word) && begun.any { (key, _) -> key == Forms.clean(word) }
         return found.sortedWith(
             compareBy(
                 { spellingRank(it.word, exact, exact.lowercase()) },
                 { ' ' in it.word },
                 { typedLower && it.word.first().isUpperCase() },
+                { otherAccents(it.word) },
                 { -it.entries.sumOf { e -> e.senses.size } },
             ),
         )

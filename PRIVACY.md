@@ -4,7 +4,7 @@ Last updated 29 December 2026.
 
 ## The short version
 
-Dictionary collects nothing and sends nothing anywhere. It has no internet permission, and no permission of any kind, so no data can leave your phone even in principle. The whole word list is inside the app. There is no account, no sign-up, no analytics, no advertising and no crash reporting. The developer never receives anything about you or your use of the app, and has no way to.
+Dictionary collects nothing and sends nothing anywhere. It has no internet permission, and no permission of any kind, so no data can leave your phone even in principle. The English word list is inside the app, and any other language is a file you download yourself and open in it. There is no account, no sign-up, no analytics, no advertising and no crash reporting. The developer never receives anything about you or your use of the app, and has no way to.
 
 <!-- shared-about privacy section -->
 ## Who we are
@@ -40,9 +40,11 @@ What the app keeps on this phone stays until you delete it, clear the app's data
 
 ## What the app stores, and where
 
-In its own private storage on the phone: a copy of the word list, unpacked from the app on first use, and the last 30 words you looked up, so the search field can offer them again (the "Clear this list" line in the search screen removes them), whether dark mode is on, and whether the word of the day is on. Nothing else. The app is left out of Android's backups (`allowBackup="false"`), the word list sits in a folder Android does not back up, and uninstalling the app removes all of it. There is no cloud copy and no copy held by the developer.
+In its own private storage on the phone: a copy of the word list, unpacked from the app on first use, and the last 30 words you looked up, so the search field can offer them again (the "Clear this list" line in the search screen removes them), whether dark mode is on, whether the word of the day is on, and a copy of each language file you open in Settings (Remove, beside the language, deletes it). Nothing else. The app is left out of Android's backups (`allowBackup="false"`), the word lists sit in a folder Android does not back up, and uninstalling the app removes all of it. There is no cloud copy and no copy held by the developer.
 
-The word list is Open English WordNet 2025 (CC BY 4.0) and the English Wiktionary (CC BY-SA 4.0), bundled in the app. Looking a word up reads that file on the phone and talks to nothing.
+The word list is Open English WordNet 2025 (CC BY 4.0) and the English Wiktionary (CC BY-SA 4.0), bundled in the app. The language files are made from the Wiktionary in each language (CC BY-SA 4.0). Looking a word up reads these files on the phone and talks to nothing.
+
+When you press "Open a language file", you choose the file yourself, and the app reads that one file and no other.
 
 ## Define, and the text you select
 
@@ -50,12 +52,13 @@ Define appears in the menu over text selected in another app. When you choose it
 
 ## Permissions, and what each is for
 
-None. The manifest has no `uses-permission` line. It carries four `queries` entries, which let the app see whether these are installed and grant no access to anything on the phone:
+None. The manifest has no `uses-permission` line. It carries five `queries` entries, which let the app see whether these are installed and grant no access to anything on the phone:
 
 - Home, the author's launcher, whose dark mode switch the app follows when Home is on the phone, as it follows the phone's own dark setting. The app asks Home only whether dark mode is on, and the answer is read and kept on the phone.
 - A browser, so About can say when there is none to open its links.
 - Apps that offer a text action, so the search field's selection menu can list them behind its ⋮.
 - Translate, so a word not found can offer to open it in Translate.
+- Files, so a language file can be chosen in it when it is on the phone.
 
 ## Who else receives anything
 
@@ -63,7 +66,7 @@ No one. The app contacts no host.
 
 Text goes to another app on the phone only when you send it there: pressing Translate under a word not found opens that word in the Translate app, and choosing another app's action from the search field's selection menu hands it the selected text. That app then handles the text under its own terms and privacy policy. The email address in About opens your mail app, only when you press it.
 
-In About, "feed the llamas" opens a donation page (square.link) and wanderthe.dev opens the author's website, in your browser and only when you press them. The app does not fetch either page and learns nothing about whether you went.
+In About, "feed the llamas" opens a donation page (square.link) and wanderthe.dev opens the author's website; in Settings, "Get a language file" opens this app's page on GitHub, all in your browser and only when you press them. The app does not fetch these pages and learns nothing about whether you went.
 
 No data is sold, rented, or shared. There is no profiling, no personalization, and no automated decision-making about you.
 

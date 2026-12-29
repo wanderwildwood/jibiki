@@ -34,6 +34,7 @@ class LanguagesTest {
         val found = listOf(word("Ida", 1), word("iść na dno", 3), word("ida", 1), word("iść", 9))
         assertEquals(listOf("iść", "ida", "Ida", "iść na dno"), Languages.inOrder(found, "idę").map { it.word })
         assertEquals("Ida", Languages.inOrder(found, "Ida").first().word)
+        assertEquals(listOf("schön", "schon"), Languages.inOrder(listOf(word("schon", 9), word("schön", 2)), "schönes").map { it.word })
     }
 
     @Test
