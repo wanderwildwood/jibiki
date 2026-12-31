@@ -42,7 +42,7 @@ What the app keeps on this phone stays until you delete it, clear the app's data
 
 In its own private storage on the phone: a copy of the word list, unpacked from the app on first use, and the last 30 words you looked up, so the search field can offer them again (the "Clear this list" line in the search screen removes them), whether dark mode is on, whether the word of the day is on, and a copy of each language file you open in Settings (Remove, beside the language, deletes it). Nothing else. The app is left out of Android's backups (`allowBackup="false"`), the word lists sit in a folder Android does not back up, and uninstalling the app removes all of it. There is no cloud copy and no copy held by the developer.
 
-The word list is Open English WordNet 2025 (CC BY 4.0) and the English Wiktionary (CC BY-SA 4.0), bundled in the app. The language files are made from the Wiktionary in each language (CC BY-SA 4.0). Looking a word up reads these files on the phone and talks to nothing.
+The word list is Open English WordNet 2025 (CC BY 4.0) and the English Wiktionary (CC BY-SA 4.0), bundled in the app. The language files are made from the Wiktionary in each language, or for Swedish from the English one (CC BY-SA 4.0). Looking a word up reads these files on the phone and talks to nothing.
 
 When you press "Open a language file", you choose the file yourself, and the app reads that one file and no other.
 

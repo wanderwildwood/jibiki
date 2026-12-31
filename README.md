@@ -15,7 +15,7 @@ An English dictionary and thesaurus in the menu over selected text. For the [Mud
 - **Swap a word:** put another word in place of the one you selected, where you are writing.
 - **Word forms:** *ran* finds *run*, and *geese* finds *goose*.
 - **Search:** look words up and see recent ones.
-- **Languages:** add German, French, Spanish or Polish as a file.
+- **Languages:** add German, French, Spanish, Polish, Italian, Dutch or Swedish as a file.
 - **Word of the day:** a new word each day, if you turn it on.
 
 Everything it does, in detail: [the guide](docs/GUIDE.md).
