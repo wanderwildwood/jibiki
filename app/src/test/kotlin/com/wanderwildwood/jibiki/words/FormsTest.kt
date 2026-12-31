@@ -1,6 +1,7 @@
 package com.wanderwildwood.jibiki.words
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -25,6 +26,15 @@ class FormsTest {
     fun `a passage is not looked up`() {
         assertEquals("", Forms.clean("one two three four five six"))
         assertEquals("one two three four five", Forms.clean("one two three four five"))
+    }
+
+    @Test
+    fun `the marks that make another kana are kept`() {
+        assertNotEquals(Forms.fold("かっこう"), Forms.fold("がっこう"))
+        assertNotEquals(Forms.fold("はん"), Forms.fold("ぱん"))
+        // Written as one character or as a letter and its mark, it is the same word.
+        assertEquals(Forms.fold("が"), Forms.fold("か\u3099"))
+        assertEquals("cafe", Forms.fold("café"))
     }
 
     @Test

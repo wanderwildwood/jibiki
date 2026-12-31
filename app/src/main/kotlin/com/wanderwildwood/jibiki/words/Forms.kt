@@ -33,7 +33,8 @@ object Forms {
         }
     }
 
-    private val marks = Regex("""\p{Mn}+""")
+    /** Not the two small marks of kana, which make another letter: か and が. */
+    private val marks = Regex("""[\p{Mn}&&[^\u3099\u309A]]+""")
 
     /**
      * Letters with their accents taken off, for searching: "café" → "cafe", "Zoë" → "zoe".

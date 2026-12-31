@@ -25,8 +25,8 @@ sealed interface Added {
  * downloaded file can be deleted.
  */
 object Languages {
-    /** The layout of the files this version reads: their user_version. */
-    private const val EDITION = 1
+    /** The files this version reads, by their user_version. In 2 the kana of Japanese are kept apart (か, が); the layout is the same. */
+    private val EDITIONS = 1..2
     /** Their application_id, the letters "JIBI". */
     private const val MARK = 0x4A494249
     /** What a language file holds and nothing else; one with a view or a trigger is not ours. */
@@ -121,7 +121,7 @@ object Languages {
             val holds = db.rawQuery("SELECT type, name FROM sqlite_master", null).use { c ->
                 buildList { while (c.moveToNext()) add(c.getString(0) to c.getString(1)) }
             }
-            if (mark != MARK || db.version != EDITION || holds.any { it.first != "table" } || holds.map { it.second }.toSet() != TABLES) null
+            if (mark != MARK || db.version !in EDITIONS || holds.any { it.first != "table" } || holds.map { it.second }.toSet() != TABLES) null
             else db.rawQuery("SELECT code, name, english, words FROM about", null).use { c ->
                 if (!c.moveToFirst()) null
                 else Language(c.getString(0), c.getString(1), c.getString(2), c.getInt(3)).takeIf { codeOk(it.code) }
