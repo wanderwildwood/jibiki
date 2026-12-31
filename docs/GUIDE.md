@@ -34,11 +34,11 @@ ships with.
   ones you looked up lately.
 - **Translate, for a word it does not have.** A word that is not in the dictionary gets one
   row under the near words that hands it to Translate, when Translate is on the phone.
-- **Other languages, if you add them.** German, French, Spanish, Polish, Italian, Dutch and Swedish each come as a file:
+- **Other languages, if you add them.** German, French, Spanish, Polish, Italian, Dutch, Swedish and Japanese each come as a file:
   *Settings*, *Get a language file*, then *Open a language file*. One search then looks in
   English and in every language you have added, finds a word under its endings (*fui* opens
   *ir*, *Häuser* opens *Haus*), explains it in its own language, and gives the English for it
-  where the Wiktionary has it. Swedish is explained in English.
+  where the Wiktionary has it. Swedish and Japanese are explained in English, and Japanese shows how each word is read.
 - **A word of the day, if you want one.** Off until you turn it on in Settings; then a word and
   its meaning sit under the search field, a new one each day, from a list of about 500 chosen
   by hand. It is picked on the phone by the date: no internet, no notification.
@@ -89,7 +89,7 @@ shows:
     gzip -9 -n -c wordnet.db > app/src/main/assets/wordnet.db.gz
 
 The language files are made the same way by `data/build-language.py`, each from the Wiktionary
-written in that language (Swedish from the English Wiktionary), under CC BY-SA 4.0, as Wiktextract extracts it and kaikki.org
+written in that language (Swedish and Japanese from the English Wiktionary), under CC BY-SA 4.0, as Wiktextract extracts it and kaikki.org
 publishes it: the meanings, short examples without a source, how a word is said, its other
 forms, and the English for it. They are on the
 [languages page](https://github.com/wanderwildwood/jibiki/releases/tag/languages), and stay
@@ -143,6 +143,6 @@ not, see <https://www.gnu.org/licenses/>.
 
 The word list is Open English WordNet 2025, CC BY 4.0, from Princeton WordNet 3.0, and the
 English Wiktionary, CC BY-SA 4.0, by its contributors. The language files are from the German,
-French, Spanish, Polish, Italian and Dutch Wiktionaries, and for Swedish the English one,
+French, Spanish, Polish, Italian and Dutch Wiktionaries, and for Swedish and Japanese the English one,
 CC BY-SA 4.0, by their contributors. Icons are
 from Material Symbols, Apache 2.0.
