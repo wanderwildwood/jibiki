@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Wörterbuch</string>
+    <!-- In other apps' selected-text menus, beside Copy -->
+    <string name="define_label">Nachschlagen</string>
+
+    <!-- Read aloud by a screen reader -->
+    <string name="cd_back">Zurück</string>
+    <string name="cd_about">Über</string>
+    <string name="cd_clear">Leeren</string>
+    <string name="cd_settings">Einstellungen</string>
+
+    <!-- ============================================================ -->
+    <!-- Looking a word up -->
+
+    <string name="search_hint">Ein Wort oder eine Wendung</string>
+    <string name="search_recent">Zuletzt nachgeschlagen</string>
+    <!-- On the start screen until a word has been looked up; "Define" is define_label -->
+    <string name="search_define">Du kannst ein Wort auch aus einer anderen App nachschlagen: markiere es und wähle Nachschlagen. Nicht jede App bietet das an.</string>
+    <!-- The heading over the day's word on the search screen, and its switch in Settings -->
+    <string name="word_of_day">Wort des Tages</string>
+    <!-- Under that switch in Settings -->
+    <string name="word_of_day_note">Zeigt ein Wort auf dem Startbildschirm</string>
+    <string name="unpacking">Die Wortliste wird entpackt. Das passiert einmalig.</string>
+    <string name="unpack_failed">Die Wortliste konnte nicht entpackt werden. Möglicherweise ist der Speicher knapp; schaffe etwas Platz und öffne die App erneut.</string>
+    <string name="read_failed">Die Wortliste konnte nicht gelesen werden. Verlasse die App und öffne sie erneut, um eine frische Kopie zu entpacken.</string>
+    <!-- %1$s is the word that was asked for -->
+    <string name="not_found">„%1$s“ steht nicht in diesem Wörterbuch.</string>
+    <string name="not_found_near">Wörter, die genauso beginnen:</string>
+    <!-- The last row under a word not found, shown when Translate is on the phone; %1$s is the word -->
+    <string name="not_found_translate">„%1$s“ übersetzen</string>
+    <string name="too_long">Das ist zu lang zum Nachschlagen. Wähle ein einzelnes Wort oder eine kurze Wendung.</string>
+    <string name="no_word">In dieser Auswahl steht kein Wort.</string>
+    <!-- %1$s is what has been typed -->
+    <string name="no_word_starts">Kein Wort beginnt mit „%1$s“.</string>
+    <string name="clear_recent">Diese Liste leeren</string>
+    <string name="clear_recent_again">Erneut tippen, um diese Liste zu leeren</string>
+
+    <!-- ============================================================ -->
+    <!-- A word's page -->
+
+    <!-- Before the words a page holds when it holds more than one: "running" and "run" -->
+    <string name="on_this_page">Auf dieser Seite</string>
+    <string name="pos_n">Substantiv</string>
+    <string name="pos_v">Verb</string>
+    <string name="pos_a">Adjektiv</string>
+    <string name="pos_r">Adverb</string>
+    <!-- Before a list of words that mean the same -->
+    <string name="same">Auch</string>
+    <!-- Before a list of words that mean the opposite -->
+    <string name="opposite">Gegenteil</string>
+    <!-- Before adjectives close in meaning -->
+    <string name="near">Ähnlich</string>
+    <!-- Before the broader word a noun or verb is a kind of: "A kind of: tree" -->
+    <string name="kind_of">Eine Art von</string>
+    <!-- Before the English for a word of another language: "In English: garden" -->
+    <string name="in_english">Auf Englisch</string>
+
+    <!-- When the selection came from a field that can be written in -->
+    <!-- %1$s is the word picked, %2$s the word it would replace -->
+    <string name="replace_use">„%1$s“ an die Stelle von „%2$s“ setzen</string>
+    <!-- %1$s is a word -->
+    <string name="replace_look_up">„%1$s“ nachschlagen</string>
+
+    <!-- ============================================================ -->
+    <!-- Settings -->
+
+    <string name="settings_title">Einstellungen</string>
+    <!-- The languages the word list has: English and the ones opened from a file -->
+    <string name="languages">Sprachen</string>
+    <string name="languages_note">Englisch ist in der App enthalten. Für eine andere Sprache hole ihre Datei von der Wörterbuch-Seite auf GitHub und öffne sie hier.</string>
+    <string name="language_get">Sprachdatei holen</string>
+    <string name="language_open">Sprachdatei öffnen</string>
+    <string name="language_adding">Die Datei wird gelesen. Das kann eine Minute dauern.</string>
+    <string name="language_not_one">Das ist keine Sprachdatei für diese Version von Wörterbuch.</string>
+    <string name="language_failed">Die Datei konnte nicht gelesen oder behalten werden. Möglicherweise ist der Speicher knapp.</string>
+    <!-- %1$s is the number of words, already written the way the phone writes numbers -->
+    <string name="language_words">%1$s Wörter</string>
+    <string name="language_remove">Entfernen</string>
+    <string name="language_remove_again">Erneut tippen, um zu entfernen</string>
+
+    <!-- ============================================================ -->
+    <!-- About -->
+
+    <string name="about_title">Wörterbuch %1$s</string>
+    <string name="about_what">Markiere ein Wort in einer anderen App und wähle Nachschlagen. Nichts verlässt das Telefon: Die englische Wortliste ist in der App enthalten und aus Open English WordNet und dem englischen Wiktionary erstellt. Andere Sprachen sind Dateien, die du in den Einstellungen hinzufügst, jede aus dem Wiktionary in dieser Sprache erstellt.</string>
+    <string name="about_privacy_title">Datenschutz</string>
+    <string name="about_privacy">Alles bleibt auf diesem Telefon. Die App hat keinen Internetzugang und sendet selbst nichts irgendwohin, und es wird nichts über dich gesammelt. Wenn du in einer anderen App Nachschlagen wählst, erhält sie nur den markierten Text. Sie behält die letzten 30 nachgeschlagenen Wörter, nur auf diesem Telefon; Diese Liste leeren entfernt sie. Wenn du unter einem nicht gefundenen Wort auf Übersetzen tippst oder eine Aktion einer anderen App im Menü des Suchfelds wählst, übergibt sie diesen Text an jene App, die ihn nach ihren eigenen Bedingungen und ihrer Datenschutzerklärung behandelt. Wörter werden in einer Liste in der App nachgeschlagen, die aus Open English WordNet und dem englischen Wiktionary erstellt ist, sowie in den Sprachdateien, die du geöffnet hast. Die App behält eine eigene Kopie einer solchen Datei auf diesem Telefon; Entfernen in den Einstellungen löscht sie. Sprachdatei holen öffnet eine Seite auf GitHub in deinem Browser oder welcher App du dafür auch hast, nur wenn du sie drückst. Der Dunkelmodus folgt der Einstellung des Telefons selbst oder dem Schalter in Home, dem Launcher des Autors, falls Home installiert ist. Die App fragt Home nur, ob der Dunkelmodus an ist, und das bleibt auf diesem Telefon. Es gibt keine Werbung, keine Analyse und keine Verfolgung. Ein Tipp auf die Website-Zeile öffnet deinen Browser. „Feed the llamas“ in Über öffnet eine Spenden-Seite (square.link) in deinem Browser, nur wenn du sie drückst. Die App sendet nichts dorthin; wenn du spendest, wird die Zahlung auf jener Seite von Square abgewickelt, nicht von dieser App.</string>
+    <string name="about_terms_title">Bedingungen</string>
+    <string name="about_terms">Diese App ist freie Software unter der GNU General Public License, nur Version 3. Sie kommt ohne jede Gewährleistung: Nutze sie auf eigenes Risiko. Eine Spende über „Feed the llamas“ ist freiwillig und schaltet nichts frei: Die App ist mit oder ohne Spende dieselbe.</string>
+    <string name="about_feed_the_llamas">Feed the llamas</string>
+    <string name="about_no_browser_address">Es ist kein Browser installiert. Die Adresse ist %1$s.</string>
+    <string name="about_close">Schließen</string>
+
+    <!-- Licenses drawer in the About -->
+    <string name="licences_title">Lizenzen</string>
+    <string name="licences_source_head">Quellcode</string>
+    <string name="licences_no_text">%s braucht hier keinen Lizenztext.</string>
+    <string name="licences_licence">Wörterbuch ist freie Software unter der GNU General Public License, nur Version 3. Urheberrecht wander wildwood.</string>
+    <string name="licences_back">Zurück</string>
+    <string name="licences_full_head">Vollständige Texte</string>
+    <string name="licences_full_gpl">GNU General Public License v3 (Volltext)</string>
+    <string name="licences_full_apache">Apache License 2.0 (Volltext)</string>
+    <string name="licences_full_ofl">SIL Open Font License 1.1 (Volltext)</string>
+    <string name="licences_full_cc_by">Creative Commons Attribution 4.0 (Volltext)</string>
+    <!-- shared-about: contact row + privacy section (edit in /opt/projects/shared-about) -->
+    <string name="about_write_to">Schreib an %1$s</string>
+    <string name="about_no_mail_app">Es ist keine E-Mail-App installiert. Die Adresse ist %1$s.</string>
+    <!-- shared-about: what a screen reader says for an About drawer, the heading passed in -->
+    <string name="about_open_drawer">%1$s öffnen</string>
+    <string name="about_close_drawer">%1$s schließen</string>
+    <string name="about_intro_head">Was sie tut</string>
+    <string name="about_contact_head">Kontakt</string>
+    <string name="about_links_head">Links</string>
+    <string name="privacy_who_title">Wer wir sind</string>
+    <string name="privacy_who">Diese App wird von wander wildwood hergestellt, einem unabhängigen Entwickler: eine Person, kein Unternehmen. Damit ist wander wildwood der Verantwortliche für alles, was die App selbst verarbeitet, und das ist sehr wenig: Was du eingibst, bleibt auf diesem Telefon, solange du es nicht selbst irgendwohin sendest, und beim Entwickler kommt nichts an.</string>
+    <string name="privacy_contact_title">Wie du uns erreichst</string>
+    <string name="privacy_contact">Schreib an email@wanderthe.dev, zu deinen Daten oder zu allem anderen.</string>
+    <string name="privacy_rights_title">Deine Rechte</string>
+    <string name="privacy_rights">Nach der DSGVO kannst du Auskunft über die zu dir gespeicherten Daten verlangen, ihre Berichtigung oder Löschung, die Einschränkung ihrer Verwendung oder Widerspruch dagegen, eine Kopie mitnehmen, eine Einwilligung widerrufen und dich bei einer Datenschutzbehörde beschweren. Da die App das Gespeicherte nur auf deinem Telefon behält, kannst du das meiste selbst tun: die gemerkten Wörter mit Diese Liste leeren im Suchbildschirm entfernen, die Daten der App in Androids Einstellungen löschen oder die App deinstallieren.</string>
+    <string name="privacy_basis_title">Rechtsgrundlage und Speicherdauer</string>
+    <string name="privacy_basis">Die App gibt dem Entwickler keine personenbezogenen Daten, daher braucht der Entwickler dafür nach der DSGVO keine Rechtsgrundlage. Was die App auf diesem Telefon tut, tut sie für dich und deinen eigenen Gebrauch.</string>
+    <string name="privacy_kept">Was die App auf diesem Telefon behält, bleibt, bis du es löschst, die Daten der App in Androids Einstellungen löschst oder die App deinstallierst. Alles, was außerhalb der App gespeichert, geteilt oder abgeglichen wird, bleibt dort, bis es dort entfernt wird.</string>
+    <string name="legal_updated">Zuletzt aktualisiert am 29. Dezember 2026.</string>
+    <!-- /shared-about -->
+    <string name="page_arrow_previous">Vorherige Seite</string>
+    <string name="page_arrow_next">Nächste Seite</string>
+    <string name="selection_more">Mehr</string>
+</resources>
